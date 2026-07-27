@@ -1,4 +1,4 @@
-# 🛒 E-Commerce Microservices Backend
+<h1 align="center">🛒 E-Commerce Microservices Backend</h1>
 
 <h3 align="center">Production-Ready E-Commerce Backend using Spring Boot Microservices</h3>
 
@@ -70,11 +70,9 @@ The system demonstrates how modern backend applications are built for scalabilit
 
 # 🏗️ System Architecture
 
-> Replace the image below with your architecture diagram.
 
-<p align="center">
-<img src="images/architecture.png" width="100%">
-</p>
+
+
 
 ```
                            +----------------+
