@@ -39,6 +39,5 @@ public class CartItemController {
     @GetMapping
     public ResponseEntity<List<CartItems>> getUser(@RequestHeader("X-User-ID") String userId){
         return ResponseEntity.ok(cartItemService.getCart(userId));
-
     }
 }

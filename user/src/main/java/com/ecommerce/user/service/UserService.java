@@ -33,12 +33,12 @@ public class UserService {
     }
 
 
-    public Optional<UserResponse> getUser(Long id) {
+    public Optional<UserResponse> getUser(String id) {
             return userRepository.findById(id)
                     .map(this::mapToUserResponse);
     }
-    public boolean updateUser(Long id , UserRequest UpdateUserRequest){
-        return userRepository.findById(id)
+    public boolean updateUser(String id , UserRequest UpdateUserRequest){
+        return userRepository.findById(String.valueOf(id))
                 .map(existingUser -> {
                     UpdateUserFromRequest(existingUser , UpdateUserRequest);
                     userRepository.save(existingUser);

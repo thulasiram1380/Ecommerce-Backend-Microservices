@@ -4,6 +4,8 @@ import com.ecommerce.user.dto.UserRequest;
 import com.ecommerce.user.dto.UserResponse;
 import com.ecommerce.user.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +19,7 @@ import java.util.List;
 public class UserController {
 
     private final UserService userService;
+    private static Logger logger = LoggerFactory.getLogger(UserController.class);
 
     @GetMapping
     public ResponseEntity<List<UserResponse>> getAllUser(){
@@ -24,13 +27,8 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    //@RequestMapping(value = "/{id}" , method = RequestMethod.GET)
-    public ResponseEntity<UserResponse> getUser(@PathVariable Long id){
-//        User user = userService.getUser(id);
-//        if(user == null)
-//            return ResponseEntity.notFound().build();
-//        return ResponseEntity.ok(user);
-
+    public ResponseEntity<UserResponse> getUser(@PathVariable String id){
+        logger.error("Request received from user id: {}", id);
         return userService.getUser(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
@@ -42,7 +40,7 @@ public class UserController {
         return ResponseEntity.ok("User Added Successfully");
     }
     @PutMapping("/{id}")
-    public ResponseEntity<String> createUser(@PathVariable Long id , @RequestBody UserRequest UpdateUserRequest){
+    public ResponseEntity<String> createUser(@PathVariable String id , @RequestBody UserRequest UpdateUserRequest){
         if(userService.updateUser(id , UpdateUserRequest))
             return ResponseEntity.ok("Successfully updated");
 

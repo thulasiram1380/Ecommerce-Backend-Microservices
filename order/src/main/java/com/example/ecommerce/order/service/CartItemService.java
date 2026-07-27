@@ -1,6 +1,10 @@
 package com.example.ecommerce.order.service;
 
+import com.example.ecommerce.order.clients.ProductServiceClients;
+import com.example.ecommerce.order.clients.UserServiceClient;
 import com.example.ecommerce.order.dto.CartItemRequest;
+import com.example.ecommerce.order.dto.ProductResponse;
+import com.example.ecommerce.order.dto.UserResponse;
 import com.example.ecommerce.order.model.CartItems;
 import com.example.ecommerce.order.repository.CartItemRepository;
 import lombok.RequiredArgsConstructor;
@@ -16,8 +20,18 @@ import java.util.List;
 public class CartItemService {
 
     private final CartItemRepository cartItemRepository;
+    private final ProductServiceClients productServiceClients;
+    private final UserServiceClient userServiceClient;
 
     public boolean addToCart(String userId, CartItemRequest cartRequest) {
+
+        ProductResponse productResponse = productServiceClients.getProductDetails(cartRequest.getProductId());
+        if(productResponse == null || productResponse.getStockQuantity() < cartRequest.getQuantity())
+            return false;
+
+        UserResponse userResponse = userServiceClient.getUserDetails(userId);
+        if(userResponse == null)
+            return false;
 
         CartItems existingCartItem =
                 cartItemRepository.findByUserIdAndProductId(

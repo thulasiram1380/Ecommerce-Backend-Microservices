@@ -1,9 +1,9 @@
-package com.ecommerce.product.controller;
+package com.example.product.controller;
 
 
-import com.ecommerce.product.dto.ProductRequest;
-import com.ecommerce.product.dto.ProductResponse;
-import com.ecommerce.product.service.ProductService;
+import com.example.product.dto.ProductRequest;
+import com.example.product.dto.ProductResponse;
+import com.example.product.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,8 +18,15 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<ProductResponse>> createProduct(){
+    public ResponseEntity<List<ProductResponse>> getProduct(){
         return ResponseEntity.ok(productService.getAllProduct());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable String id){
+        return productService.getProductById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
@@ -28,7 +35,7 @@ public class ProductController {
                 ,HttpStatus.CREATED);
     }
 
-    @DeleteMapping
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> createProduct(@PathVariable long id){
         boolean flag = productService.deleteProduct(id);
         return flag ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();

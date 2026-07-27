@@ -1,4 +1,4 @@
-package com.ecommerce.product.model;
+package com.example.product.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
