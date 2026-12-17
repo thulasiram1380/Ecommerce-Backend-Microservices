@@ -124,41 +124,6 @@ The system demonstrates how modern backend applications are built for **scalabil
 
 ---
 
-## 📂 Project Structure
-
-```
-ecom-microservices/
-├── api-gateway/                  # Single entry point, request routing
-│   ├── src/
-│   └── pom.xml
-├── config-server/                 # Centralized externalized configuration
-│   ├── src/
-│   └── pom.xml
-├── eureka-server/                 # Service registration & discovery
-│   ├── src/
-│   └── pom.xml
-├── product-service/               # Product management (PostgreSQL)
-│   ├── src/
-│   └── pom.xml
-├── user-service/                  # User management (MongoDB)
-│   ├── src/
-│   └── pom.xml
-├── order-service/                 # Order processing (PostgreSQL)
-│   ├── src/
-│   └── pom.xml
-├── docker-compose.yml              # Multi-container orchestration
-├── images/                         # Architecture & dashboard screenshots
-│   ├── architecture.png
-│   ├── eureka-dashboard.png
-│   ├── grafana-dashboard.png
-│   ├── prometheus.png
-│   ├── product-api.png
-│   └── order-api.png
-└── README.md
-```
-
----
-
 ## ✨ Features
 
 <table>
@@ -271,24 +236,6 @@ Database
 
 ---
 
-## ⚙️ Configuration
-
-Example `application.properties`:
-
-```properties
-spring.application.name=product-service
-
-server.port=8081
-
-spring.datasource.url=jdbc:postgresql://localhost:5432/productdb
-spring.datasource.username=postgres
-spring.datasource.password=password
-
-spring.jpa.hibernate.ddl-auto=update
-
-management.endpoints.web.exposure.include=*
-management.endpoint.prometheus.enabled=true
-```
 
 ---
 
@@ -308,17 +255,7 @@ The project is fully containerized using **Docker**. All services communicate ov
 - Prometheus
 - Grafana
 
-**Run the project:**
-```bash
-docker-compose up --build
-```
 
-**Stop the project:**
-```bash
-docker-compose down
-```
-
----
 
 ## 📊 Monitoring
 
@@ -466,7 +403,7 @@ images/
 **Thulasiram P**
 Backend Developer | Java | Spring Boot | Microservices | Docker | PostgreSQL | MongoDB | Prometheus | Grafana
 
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/<your-username>)
+[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/thulasiram1380)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/<your-linkedin>)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:<your-email>)
 
