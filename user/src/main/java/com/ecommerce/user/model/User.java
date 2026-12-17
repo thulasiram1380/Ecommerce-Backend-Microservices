@@ -22,6 +22,7 @@ public class User {
 
     @Id
     private String userId;
+    private String keycloak;
     private String firstName;
     private String lastName;
 

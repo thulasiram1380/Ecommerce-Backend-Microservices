@@ -23,16 +23,18 @@ public class CartItemController {
             if(!cartItemService.addToCart(userId , cartRequest)){
                 return ResponseEntity.badRequest().body("Product Out Of Stock or User Not Found");
             }
-            return ResponseEntity.status(HttpStatus.CREATED).build();
+            return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body("Successfully Added");
     }
 
     @DeleteMapping("/items/{productId}")
-    public ResponseEntity<Void> deleteFromCart(@RequestHeader("X-User-ID") String userId ,
+    public ResponseEntity<String> deleteFromCart(@RequestHeader("X-User-ID") String userId ,
                                                @PathVariable String productId){
 
         boolean result = cartItemService.deleteItemFromCart(userId , productId);
 
-        return result ? ResponseEntity.noContent().build() :
+        return result ? ResponseEntity.status(HttpStatus.OK).body("Deleted Successfully") :
                         ResponseEntity.notFound().build();
     }
 

@@ -18,6 +18,7 @@ import java.util.stream.Collectors;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final KeyCloakService keyCloakService;
 
     public List<UserResponse> getAllUser(){
         return userRepository.findAll()
@@ -27,8 +28,12 @@ public class UserService {
     }
 
     public void addUser(UserRequest userRequest) {
+        String token = keyCloakService.getAdminAccessToken();
+
+        String keycloakUserId = keyCloakService.createUser(token, userRequest);
         User user = new User();
         UpdateUserFromRequest(user , userRequest);
+        user.setKeycloak(keycloakUserId);
         userRepository.save(user);
     }
 
